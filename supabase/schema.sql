@@ -11,3 +11,7 @@ create or replace function public.create_user_profile() returns trigger language
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.create_user_profile();
 insert into public.profiles(id,display_name) select id,coalesce(raw_user_meta_data->>'full_name',email) from auth.users on conflict(id) do nothing;
+
+grant select on public.profiles to authenticated;
+grant select, insert, delete on public.bmi_records to authenticated;
+grant select, update on public.profiles to service_role;
