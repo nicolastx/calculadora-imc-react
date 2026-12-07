@@ -1,5 +1,11 @@
 node_modules/
 dist/
-.vscode/
+.env
+.env.*
+!.env.example
+.vercel/
 .DS_Store
-*.local
+
+playwright-report/
+test-results/
+coverage/
