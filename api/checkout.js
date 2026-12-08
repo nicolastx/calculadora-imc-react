@@ -36,10 +36,12 @@ export default async function handler(req, res) {
         customer = concurrent.stripe_customer_id;
       }
     }
-    const origin = process.env.PUBLIC_SITE_URL.replace(/\/$/, '');
-    if (!origin.startsWith('https://') && !origin.startsWith('http://localhost:')) {
+    const defaultOrigin = process.env.PUBLIC_SITE_URL.replace(/\/$/, '');
+    if (!defaultOrigin.startsWith('https://') && !defaultOrigin.startsWith('http://localhost:')) {
       throw new Error('PUBLIC_SITE_URL deve ser HTTPS no Vercel');
     }
+    const tutorialOrigin = 'https://tutorial-2-calculadora-de-imc.vercel.app';
+    const origin = req.headers.origin === tutorialOrigin ? tutorialOrigin : defaultOrigin;
     const checkout = await stripe.checkout.sessions.create({
       mode: 'subscription', customer,
       line_items: [{ price: priceId, quantity: 1 }],
